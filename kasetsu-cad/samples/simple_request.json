@@ -1,0 +1,17 @@
+{
+  "project_name": "（仮称）サンプル物流倉庫新築工事",
+  "project_code": "P-SAMPLE-002",
+  "requested_by": "工事部",
+  "site_width": 80,
+  "site_depth": 55,
+  "building_width": 50,
+  "building_depth": 30,
+  "building_offset_x": 15,
+  "building_offset_y": 14,
+  "building_height": 18,
+  "floors": 3,
+  "scaffold_type": "くさび緊結式足場",
+  "gate_side": "南",
+  "crane": "タワークレーン",
+  "office_floors": 2
+}

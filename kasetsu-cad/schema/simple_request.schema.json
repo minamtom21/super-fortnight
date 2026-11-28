@@ -1,0 +1,26 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "仮設計画 簡易依頼（Copilot Studio 入力）",
+  "description": "Teams の会話で聞き取れる項目のみ。敷地・建物は矩形、座標原点は敷地の南西角。ゲート・事務所・クレーンはエンジンが自動配置する。",
+  "type": "object",
+  "required": ["project_name", "site_width", "site_depth", "building_width", "building_depth",
+               "building_offset_x", "building_offset_y", "building_height"],
+  "properties": {
+    "project_name": { "type": "string", "description": "工事名" },
+    "project_code": { "type": "string", "description": "工事番号（ファイル名に使用）" },
+    "requested_by": { "type": "string", "description": "依頼者のメールアドレス（結果通知先）" },
+    "site_width": { "type": "number", "description": "敷地の東西方向の長さ(m)" },
+    "site_depth": { "type": "number", "description": "敷地の南北方向の長さ(m)" },
+    "building_width": { "type": "number", "description": "建物の東西方向の長さ(m)" },
+    "building_depth": { "type": "number", "description": "建物の南北方向の長さ(m)" },
+    "building_offset_x": { "type": "number", "description": "敷地西端から建物西面までの距離(m)" },
+    "building_offset_y": { "type": "number", "description": "敷地南端から建物南面までの距離(m)" },
+    "building_height": { "type": "number", "description": "建物の最高高さ(m)" },
+    "floors": { "type": "integer", "description": "階数" },
+    "scaffold_type": { "enum": ["枠組足場", "くさび緊結式足場", "単管足場"], "default": "枠組足場" },
+    "gate_side": { "enum": ["南", "北", "東", "西"], "default": "南", "description": "車両ゲートを設ける方角（前面道路側）" },
+    "crane": { "enum": ["タワークレーン", "なし"], "default": "タワークレーン" },
+    "office_floors": { "type": "integer", "minimum": 0, "default": 2, "description": "現場事務所の階数（0で配置しない）" },
+    "fence_height": { "type": "number", "default": 3.0 }
+  }
+}

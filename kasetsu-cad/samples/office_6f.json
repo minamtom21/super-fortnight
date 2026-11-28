@@ -1,0 +1,58 @@
+{
+  "schema_version": "1.0",
+  "project": {
+    "name": "（仮称）サンプル事務所ビル新築工事",
+    "code": "P-SAMPLE-001",
+    "requested_by": "工事部 仮設計画担当"
+  },
+  "site": {
+    "boundary": [[0, 0], [60, 0], [60, 45], [0, 45]]
+  },
+  "building": {
+    "name": "本体建物（RC造6階）",
+    "footprint": [[12, 10], [42, 10], [42, 22], [34, 22], [34, 32], [12, 32]],
+    "height": 22.0,
+    "floors": 6
+  },
+  "scaffold": {
+    "type": "枠組足場",
+    "clearance": 0.3,
+    "frame_width": 0.9,
+    "max_span": 1.829,
+    "lift_height": 1.725,
+    "top_extra": 1.5,
+    "phase": { "start": "2027-04", "end": "2027-12" }
+  },
+  "fence": {
+    "height": 3.0,
+    "panel_type": "万能鋼板",
+    "setback": 0.2,
+    "gates": [
+      { "edge": 0, "position": 30.0, "width": 8.0, "type": "大型引戸ゲート" },
+      { "edge": 3, "position": 38.0, "width": 1.2, "type": "通用口" }
+    ],
+    "phase": { "start": "2027-01", "end": "2028-03" }
+  },
+  "cranes": [
+    {
+      "name": "TC-1",
+      "type": "タワークレーン",
+      "position": [48, 30],
+      "mast_height": 32.0,
+      "jib_length": 40.0,
+      "max_radius": 38.0,
+      "phase": { "start": "2027-03", "end": "2027-11" }
+    }
+  ],
+  "site_offices": [
+    {
+      "name": "現場事務所",
+      "position": [2, 2],
+      "width": 10.8,
+      "depth": 5.4,
+      "floors": 2,
+      "floor_height": 2.8,
+      "phase": { "start": "2027-01", "end": "2028-03" }
+    }
+  ]
+}

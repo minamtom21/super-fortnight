@@ -1,0 +1,134 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/kasetsu-cad/kasetsu_spec.schema.json",
+  "title": "仮設計画 仕様JSON",
+  "description": "Copilot Studio・Power Apps・生成エンジンで共有する仮設計画の入力仕様。単位はすべてメートル、座標は敷地ローカル座標（X=東, Y=北）。",
+  "type": "object",
+  "required": ["schema_version", "project", "site", "building"],
+  "additionalProperties": false,
+  "$defs": {
+    "point": {
+      "type": "array",
+      "items": { "type": "number" },
+      "minItems": 2,
+      "maxItems": 2
+    },
+    "polygon": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/point" },
+      "minItems": 3
+    },
+    "phase": {
+      "type": "object",
+      "description": "設置期間（YYYY-MM）。将来の4D工程連携用。",
+      "additionalProperties": false,
+      "properties": {
+        "start": { "type": "string", "pattern": "^\\d{4}-\\d{2}$" },
+        "end": { "type": "string", "pattern": "^\\d{4}-\\d{2}$" }
+      }
+    }
+  },
+  "properties": {
+    "schema_version": { "const": "1.0" },
+    "project": {
+      "type": "object",
+      "required": ["name"],
+      "additionalProperties": false,
+      "properties": {
+        "name": { "type": "string", "minLength": 1 },
+        "code": { "type": "string" },
+        "requested_by": { "type": "string" }
+      }
+    },
+    "site": {
+      "type": "object",
+      "required": ["boundary"],
+      "additionalProperties": false,
+      "properties": {
+        "boundary": { "$ref": "#/$defs/polygon", "description": "敷地境界（頂点順は時計回り・反時計回りどちらでも可）" }
+      }
+    },
+    "building": {
+      "type": "object",
+      "required": ["footprint", "height"],
+      "additionalProperties": false,
+      "properties": {
+        "name": { "type": "string", "default": "計画建物" },
+        "footprint": { "$ref": "#/$defs/polygon", "description": "建物外周（外壁面）" },
+        "height": { "type": "number", "exclusiveMinimum": 0, "description": "GLから最高高さ(m)" },
+        "floors": { "type": "integer", "minimum": 1 }
+      }
+    },
+    "scaffold": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "type": { "enum": ["枠組足場", "くさび緊結式足場", "単管足場"], "default": "枠組足場" },
+        "clearance": { "type": "number", "minimum": 0, "default": 0.3, "description": "躯体と足場内側の離れ(m)" },
+        "frame_width": { "type": "number", "exclusiveMinimum": 0, "default": 0.9, "description": "建地間隔(m)" },
+        "max_span": { "type": "number", "exclusiveMinimum": 0, "default": 1.829, "description": "最大スパン(m)" },
+        "lift_height": { "type": "number", "exclusiveMinimum": 0, "default": 1.725, "description": "1層の高さ(m)" },
+        "top_extra": { "type": "number", "minimum": 0, "default": 1.5, "description": "最上部の突出(m)" },
+        "phase": { "$ref": "#/$defs/phase" }
+      }
+    },
+    "fence": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "height": { "type": "number", "exclusiveMinimum": 0, "default": 3.0 },
+        "panel_type": { "type": "string", "default": "万能鋼板" },
+        "setback": { "type": "number", "minimum": 0, "default": 0.0, "description": "敷地境界から内側への後退(m)" },
+        "gates": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["edge", "position", "width"],
+            "additionalProperties": false,
+            "properties": {
+              "edge": { "type": "integer", "minimum": 0, "description": "敷地境界の辺番号（頂点i→i+1、0始まり、入力した頂点順）" },
+              "position": { "type": "number", "minimum": 0, "description": "辺の始点からゲート中心までの距離(m)" },
+              "width": { "type": "number", "exclusiveMinimum": 0 },
+              "type": { "type": "string", "default": "引戸ゲート" }
+            }
+          }
+        },
+        "phase": { "$ref": "#/$defs/phase" }
+      }
+    },
+    "cranes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["position", "max_radius"],
+        "additionalProperties": false,
+        "properties": {
+          "name": { "type": "string" },
+          "type": { "enum": ["タワークレーン", "クローラークレーン", "ラフテレーンクレーン"], "default": "タワークレーン" },
+          "position": { "$ref": "#/$defs/point" },
+          "mast_height": { "type": "number", "exclusiveMinimum": 0, "description": "未指定時は建物高さ+10m" },
+          "jib_length": { "type": "number", "exclusiveMinimum": 0, "description": "未指定時はmax_radius" },
+          "max_radius": { "type": "number", "exclusiveMinimum": 0, "description": "作業半径(m)" },
+          "phase": { "$ref": "#/$defs/phase" }
+        }
+      }
+    },
+    "site_offices": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["position", "width", "depth"],
+        "additionalProperties": false,
+        "properties": {
+          "name": { "type": "string", "default": "現場事務所" },
+          "position": { "$ref": "#/$defs/point", "description": "南西角（最小X,最小Y）" },
+          "width": { "type": "number", "exclusiveMinimum": 0, "description": "X方向(m)" },
+          "depth": { "type": "number", "exclusiveMinimum": 0, "description": "Y方向(m)" },
+          "floors": { "type": "integer", "minimum": 1, "default": 1 },
+          "floor_height": { "type": "number", "exclusiveMinimum": 0, "default": 2.8 },
+          "phase": { "$ref": "#/$defs/phase" }
+        }
+      }
+    }
+  }
+}
